@@ -3,7 +3,7 @@ import { z } from "zod";
 const PostalCode = z
   .string()
   .trim()
-  .regex(/^[A-Za-z0-9]{3,10}$/, "Invalid postal code");
+  .regex(/^([A-Za-z0-9]{3,10}|\d{5}-\d{4})$/, "Invalid postal code");
 
 export const AddressSchema = z.object({
   name: z.string().min(1),
