@@ -6,7 +6,7 @@ const PostalCode = z
   .regex(/^[A-Za-z0-9]{3,10}$/, "Invalid postal code");
 
 export const AddressSchema = z.object({
-  name: z.string().min(1),
+  name: z.string().trim().min(1),
   line1: z.string().min(1),
   line2: z.string().optional(),
   city: z.string().min(1),
